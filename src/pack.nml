@@ -1,0 +1,1820 @@
+grf {
+  grfid: "JPM1";
+  name: string(STR_GRF_NAME);
+  desc: string(STR_GRF_DESC);
+  version: 6;
+  min_compatible_version: 1;
+}
+cargotable { PASS }
+railtypetable {
+  ELEC_RAIL: [NAAD, NAAE, NABE, ELNG, ELRL],
+  DIESEL_RAIL: [RAIL, NAAD, NAAE, NABE, ELNG, ELRL]
+}
+
+template tmpl_purchase() { [0, 0, 54, 14, -27, -7] }
+template template_8v() {
+  [1, 1, 8, 24, -3, -16]
+  [10, 1, 22, 20, -13, -13]
+  [33, 1, 32, 17, -14, -13]
+  [66, 1, 22, 20, -5, -12]
+  [89, 1, 8, 24, -3, -16]
+  [98, 1, 22, 20, -13, -13]
+  [121, 1, 32, 17, -14, -13]
+  [154, 1, 22, 20, -5, -12]
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e501, vehicle_type_id) {
+    e501_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e501_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e501_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e501_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e501_cabmotor, "gfx/e501_cabmotor.png") { template_8v() }
+spriteset(spr_e501_cabmotor_purchase, "gfx/e501_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e501_cabmotor, 10447) {
+  property {
+    name: string(STR_NAME_E501_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1995, 12, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 140;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 480 kW;
+    weight: 40 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e501_cabmotor;
+    purchase: spr_e501_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e501;
+  }
+}
+spriteset(spr_e501_midmotor, "gfx/e501_midmotor.png") { template_8v() }
+spriteset(spr_e501_midmotor_purchase, "gfx/e501_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e501_midmotor, 19581) {
+  property {
+    name: string(STR_NAME_E501_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1995, 12, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 150;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 480 kW;
+    weight: 38 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e501_midmotor;
+    purchase: spr_e501_midmotor_purchase;
+    can_attach_wagon: sw_attach_e501;
+  }
+}
+spriteset(spr_e501_midtrailer, "gfx/e501_midtrailer.png") { template_8v() }
+spriteset(spr_e501_midtrailer_purchase, "gfx/e501_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e501_midtrailer, 9244) {
+  property {
+    name: string(STR_NAME_E501_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1995, 12, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 150;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e501_midtrailer;
+    purchase: spr_e501_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e501;
+  }
+}
+spriteset(spr_e501_cabtrailer, "gfx/e501_cabtrailer.png") { template_8v() }
+spriteset(spr_e501_cabtrailer_purchase, "gfx/e501_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e501_cabtrailer, 17327) {
+  property {
+    name: string(STR_NAME_E501_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1995, 12, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 130;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e501_cabtrailer;
+    purchase: spr_e501_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e501;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e129, vehicle_type_id) {
+    e129_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e129_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e129_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e129_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e129_cabmotor, "gfx/e129_cabmotor.png") { template_8v() }
+spriteset(spr_e129_cabmotor_purchase, "gfx/e129_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e129_cabmotor, 16211) {
+  property {
+    name: string(STR_NAME_E129_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2014, 12, 06);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 128;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 600 kW;
+    weight: 40 ton;
+    speed: 110 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e129_cabmotor;
+    purchase: spr_e129_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e129;
+  }
+}
+spriteset(spr_e129_midmotor, "gfx/e129_midmotor.png") { template_8v() }
+spriteset(spr_e129_midmotor_purchase, "gfx/e129_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e129_midmotor, 16451) {
+  property {
+    name: string(STR_NAME_E129_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2014, 12, 06);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 136;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 600 kW;
+    weight: 38 ton;
+    speed: 110 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e129_midmotor;
+    purchase: spr_e129_midmotor_purchase;
+    can_attach_wagon: sw_attach_e129;
+  }
+}
+spriteset(spr_e129_midtrailer, "gfx/e129_midtrailer.png") { template_8v() }
+spriteset(spr_e129_midtrailer_purchase, "gfx/e129_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e129_midtrailer, 17765) {
+  property {
+    name: string(STR_NAME_E129_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2014, 12, 06);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 136;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 110 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e129_midtrailer;
+    purchase: spr_e129_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e129;
+  }
+}
+spriteset(spr_e129_cabtrailer, "gfx/e129_cabtrailer.png") { template_8v() }
+spriteset(spr_e129_cabtrailer_purchase, "gfx/e129_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e129_cabtrailer, 7071) {
+  property {
+    name: string(STR_NAME_E129_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2014, 12, 06);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 118;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 110 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e129_cabtrailer;
+    purchase: spr_e129_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e129;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e259, vehicle_type_id) {
+    e259_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e259_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e259_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e259_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e259_cabmotor, "gfx/e259_cabmotor.png") { template_8v() }
+spriteset(spr_e259_cabmotor_purchase, "gfx/e259_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e259_cabmotor, 11153) {
+  property {
+    name: string(STR_NAME_E259_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2009, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 58;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 560 kW;
+    weight: 40 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e259_cabmotor;
+    purchase: spr_e259_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e259;
+  }
+}
+spriteset(spr_e259_midmotor, "gfx/e259_midmotor.png") { template_8v() }
+spriteset(spr_e259_midmotor_purchase, "gfx/e259_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e259_midmotor, 1540) {
+  property {
+    name: string(STR_NAME_E259_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2009, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 64;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 560 kW;
+    weight: 38 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e259_midmotor;
+    purchase: spr_e259_midmotor_purchase;
+    can_attach_wagon: sw_attach_e259;
+  }
+}
+spriteset(spr_e259_midtrailer, "gfx/e259_midtrailer.png") { template_8v() }
+spriteset(spr_e259_midtrailer_purchase, "gfx/e259_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e259_midtrailer, 7778) {
+  property {
+    name: string(STR_NAME_E259_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2009, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 64;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e259_midtrailer;
+    purchase: spr_e259_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e259;
+  }
+}
+spriteset(spr_e259_cabtrailer, "gfx/e259_cabtrailer.png") { template_8v() }
+spriteset(spr_e259_cabtrailer_purchase, "gfx/e259_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e259_cabtrailer, 10404) {
+  property {
+    name: string(STR_NAME_E259_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2009, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 52;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e259_cabtrailer;
+    purchase: spr_e259_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e259;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e261, vehicle_type_id) {
+    e261_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e261_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e261_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e261_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e261_cabmotor, "gfx/e261_cabmotor.png") { template_8v() }
+spriteset(spr_e261_cabmotor_purchase, "gfx/e261_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e261_cabmotor, 9657) {
+  property {
+    name: string(STR_NAME_E261_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2020, 03, 14);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 44;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 600 kW;
+    weight: 40 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e261_cabmotor;
+    purchase: spr_e261_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e261;
+  }
+}
+spriteset(spr_e261_midmotor, "gfx/e261_midmotor.png") { template_8v() }
+spriteset(spr_e261_midmotor_purchase, "gfx/e261_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e261_midmotor, 11203) {
+  property {
+    name: string(STR_NAME_E261_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2020, 03, 14);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 50;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 600 kW;
+    weight: 38 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e261_midmotor;
+    purchase: spr_e261_midmotor_purchase;
+    can_attach_wagon: sw_attach_e261;
+  }
+}
+spriteset(spr_e261_midtrailer, "gfx/e261_midtrailer.png") { template_8v() }
+spriteset(spr_e261_midtrailer_purchase, "gfx/e261_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e261_midtrailer, 14804) {
+  property {
+    name: string(STR_NAME_E261_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2020, 03, 14);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 50;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e261_midtrailer;
+    purchase: spr_e261_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e261;
+  }
+}
+spriteset(spr_e261_cabtrailer, "gfx/e261_cabtrailer.png") { template_8v() }
+spriteset(spr_e261_cabtrailer_purchase, "gfx/e261_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e261_cabtrailer, 5715) {
+  property {
+    name: string(STR_NAME_E261_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2020, 03, 14);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 40;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e261_cabtrailer;
+    purchase: spr_e261_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e261;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e653, vehicle_type_id) {
+    e653_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e653_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e653_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e653_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e653_cabmotor, "gfx/e653_cabmotor.png") { template_8v() }
+spriteset(spr_e653_cabmotor_purchase, "gfx/e653_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e653_cabmotor, 17168) {
+  property {
+    name: string(STR_NAME_E653_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1997, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 92;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 560 kW;
+    weight: 40 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e653_cabmotor;
+    purchase: spr_e653_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e653;
+  }
+}
+spriteset(spr_e653_midmotor, "gfx/e653_midmotor.png") { template_8v() }
+spriteset(spr_e653_midmotor_purchase, "gfx/e653_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e653_midmotor, 14931) {
+  property {
+    name: string(STR_NAME_E653_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1997, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 100;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 560 kW;
+    weight: 38 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e653_midmotor;
+    purchase: spr_e653_midmotor_purchase;
+    can_attach_wagon: sw_attach_e653;
+  }
+}
+spriteset(spr_e653_midtrailer, "gfx/e653_midtrailer.png") { template_8v() }
+spriteset(spr_e653_midtrailer_purchase, "gfx/e653_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e653_midtrailer, 4663) {
+  property {
+    name: string(STR_NAME_E653_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1997, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 100;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e653_midtrailer;
+    purchase: spr_e653_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e653;
+  }
+}
+spriteset(spr_e653_cabtrailer, "gfx/e653_cabtrailer.png") { template_8v() }
+spriteset(spr_e653_cabtrailer_purchase, "gfx/e653_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e653_cabtrailer, 19765) {
+  property {
+    name: string(STR_NAME_E653_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1997, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 84;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e653_cabtrailer;
+    purchase: spr_e653_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e653;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e657, vehicle_type_id) {
+    e657_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e657_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e657_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e657_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e657_cabmotor, "gfx/e657_cabmotor.png") { template_8v() }
+spriteset(spr_e657_cabmotor_purchase, "gfx/e657_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e657_cabmotor, 13124) {
+  property {
+    name: string(STR_NAME_E657_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2012, 03, 17);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 62;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 600 kW;
+    weight: 40 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e657_cabmotor;
+    purchase: spr_e657_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e657;
+  }
+}
+spriteset(spr_e657_midmotor, "gfx/e657_midmotor.png") { template_8v() }
+spriteset(spr_e657_midmotor_purchase, "gfx/e657_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e657_midmotor, 17226) {
+  property {
+    name: string(STR_NAME_E657_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2012, 03, 17);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 68;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 600 kW;
+    weight: 38 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e657_midmotor;
+    purchase: spr_e657_midmotor_purchase;
+    can_attach_wagon: sw_attach_e657;
+  }
+}
+spriteset(spr_e657_midtrailer, "gfx/e657_midtrailer.png") { template_8v() }
+spriteset(spr_e657_midtrailer_purchase, "gfx/e657_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e657_midtrailer, 5667) {
+  property {
+    name: string(STR_NAME_E657_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2012, 03, 17);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 68;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e657_midtrailer;
+    purchase: spr_e657_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e657;
+  }
+}
+spriteset(spr_e657_cabtrailer, "gfx/e657_cabtrailer.png") { template_8v() }
+spriteset(spr_e657_cabtrailer_purchase, "gfx/e657_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e657_cabtrailer, 11426) {
+  property {
+    name: string(STR_NAME_E657_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2012, 03, 17);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 56;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e657_cabtrailer;
+    purchase: spr_e657_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e657;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e737, vehicle_type_id) {
+    e737_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e737_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e737_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e737_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e737_cabmotor, "gfx/e737_cabmotor.png") { template_8v() }
+spriteset(spr_e737_cabmotor_purchase, "gfx/e737_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e737_cabmotor, 10813) {
+  property {
+    name: string(STR_NAME_E737_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2023, 05, 30);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 130;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 560 kW;
+    weight: 40 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e737_cabmotor;
+    purchase: spr_e737_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e737;
+  }
+}
+spriteset(spr_e737_midmotor, "gfx/e737_midmotor.png") { template_8v() }
+spriteset(spr_e737_midmotor_purchase, "gfx/e737_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e737_midmotor, 13412) {
+  property {
+    name: string(STR_NAME_E737_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2023, 05, 30);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 138;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 560 kW;
+    weight: 38 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e737_midmotor;
+    purchase: spr_e737_midmotor_purchase;
+    can_attach_wagon: sw_attach_e737;
+  }
+}
+spriteset(spr_e737_midtrailer, "gfx/e737_midtrailer.png") { template_8v() }
+spriteset(spr_e737_midtrailer_purchase, "gfx/e737_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e737_midtrailer, 9488) {
+  property {
+    name: string(STR_NAME_E737_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2023, 05, 30);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 138;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e737_midtrailer;
+    purchase: spr_e737_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e737;
+  }
+}
+spriteset(spr_e737_cabtrailer, "gfx/e737_cabtrailer.png") { template_8v() }
+spriteset(spr_e737_cabtrailer_purchase, "gfx/e737_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e737_cabtrailer, 15605) {
+  property {
+    name: string(STR_NAME_E737_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2023, 05, 30);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 120;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e737_cabtrailer;
+    purchase: spr_e737_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e737;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e273, vehicle_type_id) {
+    e273_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e273_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e273_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e273_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e273_cabmotor, "gfx/e273_cabmotor.png") { template_8v() }
+spriteset(spr_e273_cabmotor_purchase, "gfx/e273_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e273_cabmotor, 19836) {
+  property {
+    name: string(STR_NAME_E273_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2024, 04, 06);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 62;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 600 kW;
+    weight: 40 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e273_cabmotor;
+    purchase: spr_e273_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e273;
+  }
+}
+spriteset(spr_e273_midmotor, "gfx/e273_midmotor.png") { template_8v() }
+spriteset(spr_e273_midmotor_purchase, "gfx/e273_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e273_midmotor, 8847) {
+  property {
+    name: string(STR_NAME_E273_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2024, 04, 06);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 68;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 600 kW;
+    weight: 38 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e273_midmotor;
+    purchase: spr_e273_midmotor_purchase;
+    can_attach_wagon: sw_attach_e273;
+  }
+}
+spriteset(spr_e273_midtrailer, "gfx/e273_midtrailer.png") { template_8v() }
+spriteset(spr_e273_midtrailer_purchase, "gfx/e273_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e273_midtrailer, 1180) {
+  property {
+    name: string(STR_NAME_E273_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2024, 04, 06);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 68;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e273_midtrailer;
+    purchase: spr_e273_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e273;
+  }
+}
+spriteset(spr_e273_cabtrailer, "gfx/e273_cabtrailer.png") { template_8v() }
+spriteset(spr_e273_cabtrailer_purchase, "gfx/e273_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e273_cabtrailer, 1352) {
+  property {
+    name: string(STR_NAME_E273_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2024, 04, 06);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 56;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e273_cabtrailer;
+    purchase: spr_e273_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e273;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e883, vehicle_type_id) {
+    e883_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e883_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e883_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e883_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e883_cabmotor, "gfx/e883_cabmotor.png") { template_8v() }
+spriteset(spr_e883_cabmotor_purchase, "gfx/e883_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e883_cabmotor, 12377) {
+  property {
+    name: string(STR_NAME_E883_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1995, 03, 18);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 60;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 480 kW;
+    weight: 40 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e883_cabmotor;
+    purchase: spr_e883_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e883;
+  }
+}
+spriteset(spr_e883_midmotor, "gfx/e883_midmotor.png") { template_8v() }
+spriteset(spr_e883_midmotor_purchase, "gfx/e883_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e883_midmotor, 12647) {
+  property {
+    name: string(STR_NAME_E883_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1995, 03, 18);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 66;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 480 kW;
+    weight: 38 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e883_midmotor;
+    purchase: spr_e883_midmotor_purchase;
+    can_attach_wagon: sw_attach_e883;
+  }
+}
+spriteset(spr_e883_midtrailer, "gfx/e883_midtrailer.png") { template_8v() }
+spriteset(spr_e883_midtrailer_purchase, "gfx/e883_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e883_midtrailer, 2261) {
+  property {
+    name: string(STR_NAME_E883_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1995, 03, 18);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 66;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e883_midtrailer;
+    purchase: spr_e883_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e883;
+  }
+}
+spriteset(spr_e883_cabtrailer, "gfx/e883_cabtrailer.png") { template_8v() }
+spriteset(spr_e883_cabtrailer_purchase, "gfx/e883_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e883_cabtrailer, 7479) {
+  property {
+    name: string(STR_NAME_E883_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1995, 03, 18);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 54;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e883_cabtrailer;
+    purchase: spr_e883_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e883;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e885, vehicle_type_id) {
+    e885_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e885_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e885_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e885_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e885_cabmotor, "gfx/e885_cabmotor.png") { template_8v() }
+spriteset(spr_e885_cabmotor_purchase, "gfx/e885_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e885_cabmotor, 15266) {
+  property {
+    name: string(STR_NAME_E885_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1999, 06, 11);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 60;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 480 kW;
+    weight: 40 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e885_cabmotor;
+    purchase: spr_e885_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e885;
+  }
+}
+spriteset(spr_e885_midmotor, "gfx/e885_midmotor.png") { template_8v() }
+spriteset(spr_e885_midmotor_purchase, "gfx/e885_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e885_midmotor, 7504) {
+  property {
+    name: string(STR_NAME_E885_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1999, 06, 11);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 66;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 480 kW;
+    weight: 38 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e885_midmotor;
+    purchase: spr_e885_midmotor_purchase;
+    can_attach_wagon: sw_attach_e885;
+  }
+}
+spriteset(spr_e885_midtrailer, "gfx/e885_midtrailer.png") { template_8v() }
+spriteset(spr_e885_midtrailer_purchase, "gfx/e885_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e885_midtrailer, 17388) {
+  property {
+    name: string(STR_NAME_E885_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1999, 06, 11);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 66;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e885_midtrailer;
+    purchase: spr_e885_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e885;
+  }
+}
+spriteset(spr_e885_cabtrailer, "gfx/e885_cabtrailer.png") { template_8v() }
+spriteset(spr_e885_cabtrailer_purchase, "gfx/e885_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e885_cabtrailer, 20981) {
+  property {
+    name: string(STR_NAME_E885_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1999, 06, 11);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 54;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e885_cabtrailer;
+    purchase: spr_e885_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e885;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_e815, vehicle_type_id) {
+    e815_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e815_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e815_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e815_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_e815_cabmotor, "gfx/e815_cabmotor.png") { template_8v() }
+spriteset(spr_e815_cabmotor_purchase, "gfx/e815_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e815_cabmotor, 17276) {
+  property {
+    name: string(STR_NAME_E815_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1999, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 130;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 440 kW;
+    weight: 40 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e815_cabmotor;
+    purchase: spr_e815_cabmotor_purchase;
+    can_attach_wagon: sw_attach_e815;
+  }
+}
+spriteset(spr_e815_midmotor, "gfx/e815_midmotor.png") { template_8v() }
+spriteset(spr_e815_midmotor_purchase, "gfx/e815_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e815_midmotor, 17226) {
+  property {
+    name: string(STR_NAME_E815_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1999, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 138;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 440 kW;
+    weight: 38 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e815_midmotor;
+    purchase: spr_e815_midmotor_purchase;
+    can_attach_wagon: sw_attach_e815;
+  }
+}
+spriteset(spr_e815_midtrailer, "gfx/e815_midtrailer.png") { template_8v() }
+spriteset(spr_e815_midtrailer_purchase, "gfx/e815_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e815_midtrailer, 10393) {
+  property {
+    name: string(STR_NAME_E815_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1999, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 138;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 31 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e815_midtrailer;
+    purchase: spr_e815_midtrailer_purchase;
+    can_attach_wagon: sw_attach_e815;
+  }
+}
+spriteset(spr_e815_cabtrailer, "gfx/e815_cabtrailer.png") { template_8v() }
+spriteset(spr_e815_cabtrailer_purchase, "gfx/e815_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, e815_cabtrailer, 4914) {
+  property {
+    name: string(STR_NAME_E815_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1999, 10, 01);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 120;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_ELECTRIC;
+    power: 0 kW;
+    weight: 34 ton;
+    speed: 120 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 80;
+    cost_factor: 150;
+    track_type: ELEC_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_e815_cabtrailer;
+    purchase: spr_e815_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_e815;
+  }
+}
+
+switch(FEAT_TRAINS, SELF, sw_attach_k283, vehicle_type_id) {
+    k283_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    k283_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    k283_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    k283_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+spriteset(spr_k283_cabmotor, "gfx/k283_cabmotor.png") { template_8v() }
+spriteset(spr_k283_cabmotor_purchase, "gfx/k283_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, k283_cabmotor, 2637) {
+  property {
+    name: string(STR_NAME_K283_CABMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1997, 03, 22);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 56;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_DIESEL;
+    power: 660 kW;
+    weight: 40 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: DIESEL_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_k283_cabmotor;
+    purchase: spr_k283_cabmotor_purchase;
+    can_attach_wagon: sw_attach_k283;
+  }
+}
+spriteset(spr_k283_midmotor, "gfx/k283_midmotor.png") { template_8v() }
+spriteset(spr_k283_midmotor_purchase, "gfx/k283_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, k283_midmotor, 7480) {
+  property {
+    name: string(STR_NAME_K283_MIDMOTOR);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1997, 03, 22);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 60;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_DIESEL;
+    power: 660 kW;
+    weight: 38 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: DIESEL_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_k283_midmotor;
+    purchase: spr_k283_midmotor_purchase;
+    can_attach_wagon: sw_attach_k283;
+  }
+}
+spriteset(spr_k283_midtrailer, "gfx/k283_midtrailer.png") { template_8v() }
+spriteset(spr_k283_midtrailer_purchase, "gfx/k283_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, k283_midtrailer, 2449) {
+  property {
+    name: string(STR_NAME_K283_MIDTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1997, 03, 22);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 60;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_DIESEL;
+    power: 500 kW;
+    weight: 31 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: DIESEL_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_k283_midtrailer;
+    purchase: spr_k283_midtrailer_purchase;
+    can_attach_wagon: sw_attach_k283;
+  }
+}
+spriteset(spr_k283_cabtrailer, "gfx/k283_cabtrailer.png") { template_8v() }
+spriteset(spr_k283_cabtrailer_purchase, "gfx/k283_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, k283_cabtrailer, 2374) {
+  property {
+    name: string(STR_NAME_K283_CABTRAILER);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1997, 03, 22);
+    refittable_cargo_classes: bitmask(CC_PASSENGERS);
+    cargo_allow_refit: [PASS];
+    cargo_capacity: 50;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_DIESEL;
+    power: 500 kW;
+    weight: 34 ton;
+    speed: 130 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: DIESEL_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_k283_cabtrailer;
+    purchase: spr_k283_cabtrailer_purchase;
+    can_attach_wagon: sw_attach_k283;
+  }
+}
+spriteset(spr_dd200, "gfx/dd200.png") { template_8v() }
+spriteset(spr_dd200_purchase, "gfx/dd200_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, dd200, 17817) {
+  property {
+    name: string(STR_NAME_DD200);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(2017, 08, 01);
+    refittable_cargo_classes: bitmask();
+    
+    cargo_capacity: 0;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_DIESEL;
+    power: 895 kW;
+    weight: 59 ton;
+    speed: 110 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: DIESEL_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_dd200;
+    purchase: spr_dd200_purchase;
+    can_attach_wagon: CB_RESULT_ATTACH_ALLOW;
+  }
+}
+spriteset(spr_de11, "gfx/de11.png") { template_8v() }
+spriteset(spr_de11_purchase, "gfx/de11_purchase.png") { tmpl_purchase() }
+
+item(FEAT_TRAINS, de11, 13458) {
+  property {
+    name: string(STR_NAME_DE11);
+    climates_available: ALL_CLIMATES;
+    introduction_date: date(1968, 04, 01);
+    refittable_cargo_classes: bitmask();
+    
+    cargo_capacity: 0;
+    loading_speed: 12;
+    engine_class: ENGINE_CLASS_DIESEL;
+    power: 919 kW;
+    weight: 55 ton;
+    speed: 85 km/h;
+    tractive_effort_coefficient: 0.30;
+    running_cost_factor: 120;
+    cost_factor: 200;
+    track_type: DIESEL_RAIL;
+    dual_headed: 0;
+    length: 8;
+    misc_flags: bitmask(TRAIN_FLAG_2CC);
+    extra_weight_per_wagon: 0 ton;
+    refit_cost: 0;
+    ai_engine_rank: 100;
+    ai_special_flag: 0;
+  }
+  graphics {
+    default: spr_de11;
+    purchase: spr_de11_purchase;
+    can_attach_wagon: CB_RESULT_ATTACH_ALLOW;
+  }
+}
